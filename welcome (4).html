@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ماڵە گەورە - بەخێربێیت بۆ ماڵپەڕەکەم">
+<title>ماڵە گەورە</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #142B26;
+    --panel: #1C3A33;
+    --accent: #D9A441;
+    --accent-soft: #E8C97A;
+    --text: #F3EFE4;
+    --text-dim: #B9C7C2;
+    --border: rgba(243, 239, 228, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans Arabic', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(217, 164, 65, 0.10), transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(217, 164, 65, 0.08), transparent 50%);
+    pointer-events: none;
+  }
+
+  .card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 56px 44px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  .eyebrow {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--accent-soft);
+    text-transform: none;
+    margin-bottom: 18px;
+    display: inline-block;
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+
+  h1 {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text-dim);
+    margin-bottom: 34px;
+  }
+
+  .question {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 26px;
+    color: var(--text);
+  }
+
+  .buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 13px 34px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  .btn-yes {
+    background: var(--accent);
+    color: #1C1206;
+  }
+
+  .btn-yes:hover {
+    background: var(--accent-soft);
+  }
+
+  .btn-no {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-dim);
+  }
+
+  .btn-no:hover {
+    background: rgba(243,239,228,0.06);
+    color: var(--text);
+  }
+
+  #result {
+    margin-top: 28px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-dim);
+    display: none;
+  }
+
+  #result.show {
+    display: block;
+  }
+
+  #result p {
+    margin-bottom: 6px;
+  }
+
+  #result strong {
+    color: var(--accent-soft);
+    font-family: 'Noto Kufi Arabic', sans-serif;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 40px 24px; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <span class="eyebrow">ماڵە گەورە</span>
+    <h1>بەخێربێیت</h1>
+    <p class="subtitle">
+      خۆشحاڵم بە بینینت لێرەدا. ئەم لاپەڕەیە بۆ ئەوە دروستکراوە کە کەمێک لەگەڵم ئاشنابیت.
+    </p>
+    <p class="question">دەتەوێت زیاتر بمناسیت؟</p>
+    <div class="buttons">
+      <button class="btn-yes" onclick="showAnswer(true)">بەڵێ</button>
+      <button class="btn-no" onclick="showAnswer(false)">نەخێر</button>
+    </div>
+    <div id="result">
+      <p id="result-text"></p>
+    </div>
+    <div id="age-section" style="display:none; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 24px;">
+      <p class="question" style="font-size:18px;">تەمەنت چەندە؟</p>
+      <div class="buttons">
+        <button class="btn-no" onclick="showAge('کەمتر لە ١٨')">کەمتر لە ١٨</button>
+        <button class="btn-no" onclick="showAge('١٨ تا ٢٤')">١٨ تا ٢٤</button>
+        <button class="btn-no" onclick="showAge('٢٥ تا ٣٥')">٢٥ تا ٣٥</button>
+        <button class="btn-no" onclick="showAge('زیاتر لە ٣٥')">زیاتر لە ٣٥</button>
+      </div>
+      <div id="age-result" style="display:none;"></div>
+    </div>
+    <div style="margin-top: 24px; border-top: 1px solid var(--border); padding-top: 24px;">
+      <p class="question" style="font-size:18px;">پەیامێکم بۆ بنێرە</p>
+      <form id="contact-form" style="display:flex; flex-direction:column; gap:12px; text-align:right;">
+        <input type="text" id="cf-name" placeholder="ناوت" required
+          style="font-family:'Noto Sans Arabic',sans-serif; font-size:15px; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:transparent; color:var(--text);">
+        <textarea id="cf-message" placeholder="پەیامەکەت لێرە بنووسە" required rows="4"
+          style="font-family:'Noto Sans Arabic',sans-serif; font-size:15px; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:transparent; color:var(--text); resize:vertical;"></textarea>
+        <button type="submit" class="btn-yes" style="align-self:center;">ناردن</button>
+      </form>
+      <div id="contact-result" style="display:none; margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <script>
+    function showAnswer(yes) {
+      const result = document.getElementById('result');
+      const text = document.getElementById('result-text');
+      if (yes) {
+        text.innerHTML = 'زۆر خۆشحاڵم 😊';
+      } else {
+        text.innerHTML = 'باشە، هیچ کێشەیەک نییە. هەر کاتێک ویستت دەتوانیت بگەڕێیتەوە.';
+      }
+      result.classList.add('show');
+      document.getElementById('age-section').style.display = 'block';
+    }
+
+    function showAge(range) {
+      const ageResult = document.getElementById('age-result');
+      ageResult.innerHTML = '<p style="margin-top:16px;">من تەمەنم ٢٤ ساڵە و خەڵکی دەربانم.</p>';
+      ageResult.style.display = 'block';
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+      const result = document.getElementById('contact-result');
+      const form = this;
+
+      result.innerHTML = '<p>پەیامەکە دەنێردرێت...</p>';
+      result.style.display = 'block';
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: '6d66e60f-dc95-4486-b82c-6b201f1df532',
+          subject: 'پەیامی نوێ لە ماڵە گەورە',
+          name: name,
+          message: message
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          result.innerHTML = '<p>سوپاس ' + name + '، پەیامەکەت نێردرا.</p>';
+          form.reset();
+        } else {
+          result.innerHTML = '<p>هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵبدەرەوە.</p>';
+        }
+      })
+      .catch(() => {
+        result.innerHTML = '<p>هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵبدەرەوە.</p>';
+      });
+    });
+  </script>
+</body>
+</html>
